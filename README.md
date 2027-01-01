@@ -1,16 +1,7 @@
 # Douceur
 
-Site de recettes sucrées avec catalogue, recherche, fiches détaillées, allergènes, favoris, liste de courses et administration.
+Site statique gratuit de recettes sucrées avec catalogue, recherche, fiches détaillées, allergènes, favoris et liste de courses.
 
-Développement local avec Mistral Apps :
+Les recettes sont dans `docs/recipes.js`. Les favoris et la liste de courses sont stockés dans le navigateur.
 
-```bash
-bun run install-all
-mistral dev --no-open
-```
-
-Vérifications :
-
-```bash
-bun run check
-```
+Pour mettre en ligne avec GitHub Pages : dans les réglages du dépôt, activez **Pages → Deploy from a branch → `main` → `/docs`**.

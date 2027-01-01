@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Douceur — Recettes sucrées</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="recipes.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" data-view="home">Douceur</a>
+      <nav>
+        <button class="nav-button active" data-view="home">Accueil</button>
+        <button class="nav-button" data-view="recipes">Recettes</button>
+        <button class="nav-button" data-view="favorites">Favoris</button>
+        <button class="nav-button" data-view="shopping">Courses</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="view-home" class="view">
+        <div class="hero">
+          <p class="eyebrow">Recettes sucrées</p>
+          <h1>Le plaisir du sucré, simplement.</h1>
+          <p>Gâteaux, tartes, cookies et desserts à préparer avec plaisir.</p>
+          <button class="button" data-view="recipes">Voir toutes les recettes</button>
+        </div>
+        <section class="section">
+          <h2>La recette du jour</h2>
+          <div id="featured" class="grid"></div>
+        </section>
+        <section class="section">
+          <h2>Nos recettes</h2>
+          <div id="home-grid" class="grid"></div>
+        </section>
+      </section>
+
+      <section id="view-recipes" class="view hidden">
+        <h1>Toutes les recettes sucrées</h1>
+        <div class="filters">
+          <input id="search" type="search" placeholder="Rechercher une recette ou un ingrédient" />
+          <select id="category">
+            <option value="">Toutes les catégories</option>
+          </select>
+        </div>
+        <div id="recipe-grid" class="grid"></div>
+      </section>
+
+      <section id="view-favorites" class="view hidden">
+        <h1>Mes recettes favorites</h1>
+        <div id="favorites-grid" class="grid"></div>
+      </section>
+
+      <section id="view-shopping" class="view hidden">
+        <h1>Ma liste de courses</h1>
+        <form id="shopping-form" class="shopping-form">
+          <input id="shopping-name" required placeholder="Article" />
+          <input id="shopping-quantity" placeholder="Quantité" />
+          <button class="button" type="submit">Ajouter</button>
+        </form>
+        <ul id="shopping-items" class="shopping-items"></ul>
+      </section>
+    </main>
+
+    <dialog id="recipe-dialog">
+      <button class="dialog-close" data-action="close" aria-label="Fermer">×</button>
+      <div id="recipe-content"></div>
+    </dialog>
+  </body>
+</html>
