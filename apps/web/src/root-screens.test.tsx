@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, test } from "bun:test";
 
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   RouterProvider,
   createMemoryHistory,
@@ -81,8 +82,11 @@ const renderRoot = (
     history: createMemoryHistory(),
   });
 
+  const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   const wrapper = ({ children }: { children: ReactNode }) => (
-    <RootScreensContext value={source}>{children}</RootScreensContext>
+    <QueryClientProvider client={queryClient}>
+      <RootScreensContext value={source}>{children}</RootScreensContext>
+    </QueryClientProvider>
   );
 
   render(<RouterProvider router={router} />, { wrapper });
@@ -124,9 +128,6 @@ describe("the root screens", () => {
 
     cleanup();
     renderRoot(home(), source, { locale: "fr" });
-    // The app's name is the build's (`APP_NAME`, which an app's `.env` may set).
-    await screen.findByRole("heading", {
-      name: /^Pour commencer · .+ · apps\/web\/src\/routes\/index\.tsx$/u,
-    });
+    await screen.findByRole("heading", { name: "Le plaisir du sucré, simplement." });
   });
 });

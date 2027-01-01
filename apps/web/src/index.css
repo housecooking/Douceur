@@ -7,7 +7,14 @@
   }
 
   body {
-    @apply antialiased;
+    @apply bg-[#fff8f0] text-[#4b332a] antialiased;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: Georgia, "Times New Roman", serif;
   }
 }
 

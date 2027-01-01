@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { HealthData, HealthResponses } from './types.gen';
+import type { AdminCreateRecipeData, AdminCreateRecipeErrors, AdminCreateRecipeResponses, AdminDeleteAdminRecipeData, AdminDeleteAdminRecipeErrors, AdminDeleteAdminRecipeResponses, AdminFeatureRecipeData, AdminFeatureRecipeErrors, AdminFeatureRecipeResponses, AdminGetAdminRecipeData, AdminGetAdminRecipeErrors, AdminGetAdminRecipeResponses, AdminListAdminRecipesData, AdminListAdminRecipesResponses, AdminUpdateRecipeData, AdminUpdateRecipeErrors, AdminUpdateRecipeResponses, HealthData, HealthResponses, MeAddRecipeToShoppingListData, MeAddRecipeToShoppingListErrors, MeAddRecipeToShoppingListResponses, MeAddShoppingItemData, MeAddShoppingItemErrors, MeAddShoppingItemResponses, MeCheckShoppingItemData, MeCheckShoppingItemErrors, MeCheckShoppingItemResponses, MeDeleteShoppingItemData, MeDeleteShoppingItemErrors, MeDeleteShoppingItemResponses, MeGetMeData, MeGetMeResponses, MeListFavoritesData, MeListFavoritesResponses, MeListShoppingItemsData, MeListShoppingItemsResponses, RecipesAddFavoriteData, RecipesAddFavoriteErrors, RecipesAddFavoriteResponses, RecipesGetRecipeData, RecipesGetRecipeErrors, RecipesGetRecipeOfDayData, RecipesGetRecipeOfDayResponses, RecipesGetRecipeResponses, RecipesListRecipesData, RecipesListRecipesErrors, RecipesListRecipesResponses, RecipesRemoveFavoriteData, RecipesRemoveFavoriteErrors, RecipesRemoveFavoriteResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -25,3 +25,121 @@ export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends 
  * service answers. ``degraded`` when one does not; the response is 200 either way.
  */
 export const health = <ThrowOnError extends boolean = false>(options?: Options<HealthData, ThrowOnError>): RequestResult<HealthResponses, unknown, ThrowOnError> => (options?.client ?? client).get<HealthResponses, unknown, ThrowOnError>({ url: '/api/health', ...options });
+
+/**
+ * List Admin Recipes
+ */
+export const adminListAdminRecipes = <ThrowOnError extends boolean = false>(options?: Options<AdminListAdminRecipesData, ThrowOnError>): RequestResult<AdminListAdminRecipesResponses, unknown, ThrowOnError> => (options?.client ?? client).get<AdminListAdminRecipesResponses, unknown, ThrowOnError>({ url: '/api/v1/admin/recipes', ...options });
+
+/**
+ * Create Recipe
+ */
+export const adminCreateRecipe = <ThrowOnError extends boolean = false>(options: Options<AdminCreateRecipeData, ThrowOnError>): RequestResult<AdminCreateRecipeResponses, AdminCreateRecipeErrors, ThrowOnError> => (options.client ?? client).post<AdminCreateRecipeResponses, AdminCreateRecipeErrors, ThrowOnError>({
+    url: '/api/v1/admin/recipes',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Delete Admin Recipe
+ */
+export const adminDeleteAdminRecipe = <ThrowOnError extends boolean = false>(options: Options<AdminDeleteAdminRecipeData, ThrowOnError>): RequestResult<AdminDeleteAdminRecipeResponses, AdminDeleteAdminRecipeErrors, ThrowOnError> => (options.client ?? client).delete<AdminDeleteAdminRecipeResponses, AdminDeleteAdminRecipeErrors, ThrowOnError>({ url: '/api/v1/admin/recipes/{recipe_id}', ...options });
+
+/**
+ * Get Admin Recipe
+ */
+export const adminGetAdminRecipe = <ThrowOnError extends boolean = false>(options: Options<AdminGetAdminRecipeData, ThrowOnError>): RequestResult<AdminGetAdminRecipeResponses, AdminGetAdminRecipeErrors, ThrowOnError> => (options.client ?? client).get<AdminGetAdminRecipeResponses, AdminGetAdminRecipeErrors, ThrowOnError>({ url: '/api/v1/admin/recipes/{recipe_id}', ...options });
+
+/**
+ * Update Recipe
+ */
+export const adminUpdateRecipe = <ThrowOnError extends boolean = false>(options: Options<AdminUpdateRecipeData, ThrowOnError>): RequestResult<AdminUpdateRecipeResponses, AdminUpdateRecipeErrors, ThrowOnError> => (options.client ?? client).put<AdminUpdateRecipeResponses, AdminUpdateRecipeErrors, ThrowOnError>({
+    url: '/api/v1/admin/recipes/{recipe_id}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Feature Recipe
+ */
+export const adminFeatureRecipe = <ThrowOnError extends boolean = false>(options: Options<AdminFeatureRecipeData, ThrowOnError>): RequestResult<AdminFeatureRecipeResponses, AdminFeatureRecipeErrors, ThrowOnError> => (options.client ?? client).post<AdminFeatureRecipeResponses, AdminFeatureRecipeErrors, ThrowOnError>({ url: '/api/v1/admin/recipes/{recipe_id}/feature', ...options });
+
+/**
+ * Get Me
+ */
+export const meGetMe = <ThrowOnError extends boolean = false>(options?: Options<MeGetMeData, ThrowOnError>): RequestResult<MeGetMeResponses, unknown, ThrowOnError> => (options?.client ?? client).get<MeGetMeResponses, unknown, ThrowOnError>({ url: '/api/v1/me', ...options });
+
+/**
+ * List Favorites
+ */
+export const meListFavorites = <ThrowOnError extends boolean = false>(options?: Options<MeListFavoritesData, ThrowOnError>): RequestResult<MeListFavoritesResponses, unknown, ThrowOnError> => (options?.client ?? client).get<MeListFavoritesResponses, unknown, ThrowOnError>({ url: '/api/v1/me/favorites', ...options });
+
+/**
+ * List Shopping Items
+ */
+export const meListShoppingItems = <ThrowOnError extends boolean = false>(options?: Options<MeListShoppingItemsData, ThrowOnError>): RequestResult<MeListShoppingItemsResponses, unknown, ThrowOnError> => (options?.client ?? client).get<MeListShoppingItemsResponses, unknown, ThrowOnError>({ url: '/api/v1/me/shopping-list', ...options });
+
+/**
+ * Add Recipe To Shopping List
+ */
+export const meAddRecipeToShoppingList = <ThrowOnError extends boolean = false>(options: Options<MeAddRecipeToShoppingListData, ThrowOnError>): RequestResult<MeAddRecipeToShoppingListResponses, MeAddRecipeToShoppingListErrors, ThrowOnError> => (options.client ?? client).post<MeAddRecipeToShoppingListResponses, MeAddRecipeToShoppingListErrors, ThrowOnError>({ url: '/api/v1/me/shopping-list/from-recipe/{recipe_id}', ...options });
+
+/**
+ * Add Shopping Item
+ */
+export const meAddShoppingItem = <ThrowOnError extends boolean = false>(options: Options<MeAddShoppingItemData, ThrowOnError>): RequestResult<MeAddShoppingItemResponses, MeAddShoppingItemErrors, ThrowOnError> => (options.client ?? client).post<MeAddShoppingItemResponses, MeAddShoppingItemErrors, ThrowOnError>({
+    url: '/api/v1/me/shopping-list/items',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Delete Shopping Item
+ */
+export const meDeleteShoppingItem = <ThrowOnError extends boolean = false>(options: Options<MeDeleteShoppingItemData, ThrowOnError>): RequestResult<MeDeleteShoppingItemResponses, MeDeleteShoppingItemErrors, ThrowOnError> => (options.client ?? client).delete<MeDeleteShoppingItemResponses, MeDeleteShoppingItemErrors, ThrowOnError>({ url: '/api/v1/me/shopping-list/items/{item_id}', ...options });
+
+/**
+ * Check Shopping Item
+ */
+export const meCheckShoppingItem = <ThrowOnError extends boolean = false>(options: Options<MeCheckShoppingItemData, ThrowOnError>): RequestResult<MeCheckShoppingItemResponses, MeCheckShoppingItemErrors, ThrowOnError> => (options.client ?? client).patch<MeCheckShoppingItemResponses, MeCheckShoppingItemErrors, ThrowOnError>({
+    url: '/api/v1/me/shopping-list/items/{item_id}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * List Recipes
+ */
+export const recipesListRecipes = <ThrowOnError extends boolean = false>(options?: Options<RecipesListRecipesData, ThrowOnError>): RequestResult<RecipesListRecipesResponses, RecipesListRecipesErrors, ThrowOnError> => (options?.client ?? client).get<RecipesListRecipesResponses, RecipesListRecipesErrors, ThrowOnError>({ url: '/api/v1/recipes', ...options });
+
+/**
+ * Get Recipe Of Day
+ */
+export const recipesGetRecipeOfDay = <ThrowOnError extends boolean = false>(options?: Options<RecipesGetRecipeOfDayData, ThrowOnError>): RequestResult<RecipesGetRecipeOfDayResponses, unknown, ThrowOnError> => (options?.client ?? client).get<RecipesGetRecipeOfDayResponses, unknown, ThrowOnError>({ url: '/api/v1/recipes/of-day', ...options });
+
+/**
+ * Get Recipe
+ */
+export const recipesGetRecipe = <ThrowOnError extends boolean = false>(options: Options<RecipesGetRecipeData, ThrowOnError>): RequestResult<RecipesGetRecipeResponses, RecipesGetRecipeErrors, ThrowOnError> => (options.client ?? client).get<RecipesGetRecipeResponses, RecipesGetRecipeErrors, ThrowOnError>({ url: '/api/v1/recipes/{recipe_id}', ...options });
+
+/**
+ * Remove Favorite
+ */
+export const recipesRemoveFavorite = <ThrowOnError extends boolean = false>(options: Options<RecipesRemoveFavoriteData, ThrowOnError>): RequestResult<RecipesRemoveFavoriteResponses, RecipesRemoveFavoriteErrors, ThrowOnError> => (options.client ?? client).delete<RecipesRemoveFavoriteResponses, RecipesRemoveFavoriteErrors, ThrowOnError>({ url: '/api/v1/recipes/{recipe_id}/favorite', ...options });
+
+/**
+ * Add Favorite
+ */
+export const recipesAddFavorite = <ThrowOnError extends boolean = false>(options: Options<RecipesAddFavoriteData, ThrowOnError>): RequestResult<RecipesAddFavoriteResponses, RecipesAddFavoriteErrors, ThrowOnError> => (options.client ?? client).put<RecipesAddFavoriteResponses, RecipesAddFavoriteErrors, ThrowOnError>({ url: '/api/v1/recipes/{recipe_id}/favorite', ...options });
