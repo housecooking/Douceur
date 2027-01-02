@@ -122,6 +122,11 @@ function render() {
   renderShopping();
 }
 
+function closeRecipe() {
+  $("#recipe-modal").classList.add("hidden");
+  document.body.classList.remove("modal-open");
+}
+
 function openRecipe(id) {
   const recipe = recipeById(id);
   if (!recipe) return;
@@ -144,7 +149,8 @@ function openRecipe(id) {
     </ul>
     <h3>Préparation</h3>
     <ol>${recipe.steps.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}</ol>`;
-  $("#recipe-dialog").showModal();
+  $("#recipe-modal").classList.remove("hidden");
+  document.body.classList.add("modal-open");
 }
 
 function toggleFavorite(id) {
@@ -154,7 +160,7 @@ function toggleFavorite(id) {
     : [...state.favorites, recipeId];
   save("douceur-favorites", state.favorites);
   render();
-  if ($("#recipe-dialog").open) openRecipe(recipeId);
+  if (!$("#recipe-modal").classList.contains("hidden")) openRecipe(recipeId);
 }
 
 function addRecipeToShopping(id) {
@@ -212,7 +218,7 @@ document.addEventListener("click", (event) => {
   const { action, id } = actionButton.dataset;
 
   if (action === "open") openRecipe(id);
-  if (action === "close") $("#recipe-dialog").close();
+  if (action === "close") closeRecipe();
   if (action === "favorite") toggleFavorite(id);
   if (action === "add-shopping") addRecipeToShopping(id);
   if (action === "add-ingredient") addIngredientToShopping(id, actionButton.dataset.index);
@@ -261,11 +267,8 @@ $("#shopping-form").addEventListener("submit", (event) => {
   renderShopping();
 });
 
-$("#recipe-dialog").addEventListener("click", (event) => {
-  const dialog = $("#recipe-dialog");
-  const rect = dialog.getBoundingClientRect();
-  const outside = event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom;
-  if (outside) dialog.close();
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") closeRecipe();
 });
 
 renderCategories();

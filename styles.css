@@ -208,17 +208,33 @@ textarea {
   background: white;
 }
 
-dialog {
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: #4b332a66;
+}
+
+.modal-card {
+  position: relative;
   width: min(46rem, 92vw);
   max-height: 90vh;
-  border: 0;
+  overflow: auto;
   border-radius: 1.5rem;
   padding: 2rem;
+  background: white;
   color: #4b332a;
 }
 
-dialog::backdrop {
-  background: #4b332a66;
+body.modal-open {
+  overflow: hidden;
 }
 
 .dialog-close {
