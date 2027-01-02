@@ -279,3 +279,34 @@ body.modal-open {
     font-size: 2rem;
   }
 }
+
+@media print {
+  body.printing-recipe * {
+    visibility: hidden;
+  }
+
+  body.printing-recipe #recipe-modal,
+  body.printing-recipe #recipe-modal * {
+    visibility: visible;
+  }
+
+  body.printing-recipe #recipe-modal {
+    position: absolute;
+    inset: 0;
+    display: block;
+  }
+
+  body.printing-recipe .modal-backdrop,
+  body.printing-recipe .dialog-close,
+  body.printing-recipe .filters,
+  body.printing-recipe #recipe-status {
+    display: none !important;
+  }
+
+  body.printing-recipe .modal-card {
+    width: 100%;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+  }
+}

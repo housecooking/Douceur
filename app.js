@@ -139,6 +139,7 @@ function openRecipe(id) {
     <div class="filters">
       <button class="button" data-action="favorite" data-id="${recipe.id}">${favorite ? "Retirer des favoris" : "Ajouter aux favoris"}</button>
       <button class="button" data-action="add-shopping" data-id="${recipe.id}">Ajouter à la liste de courses</button>
+      <button class="button" data-action="print">Imprimer / PDF</button>
     </div>
     <p id="recipe-status"></p>
     <h3>Allergènes</h3>
@@ -221,6 +222,10 @@ document.addEventListener("click", (event) => {
   if (action === "close") closeRecipe();
   if (action === "favorite") toggleFavorite(id);
   if (action === "add-shopping") addRecipeToShopping(id);
+  if (action === "print") {
+    document.body.classList.add("printing-recipe");
+    window.print();
+  }
   if (action === "add-ingredient") addIngredientToShopping(id, actionButton.dataset.index);
   if (action === "delete-shopping") {
     state.shopping = state.shopping.filter((item) => item.id !== Number(id));
@@ -269,6 +274,10 @@ $("#shopping-form").addEventListener("submit", (event) => {
 
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") closeRecipe();
+});
+
+window.addEventListener("afterprint", () => {
+  document.body.classList.remove("printing-recipe");
 });
 
 renderCategories();
