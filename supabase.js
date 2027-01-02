@@ -54,25 +54,16 @@
     return data;
   }
 
-  function tokenHasAdminRole(token) {
-    try {
-      const encoded = token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
-      const padded = encoded.padEnd(encoded.length + ((4 - (encoded.length % 4)) % 4), "=");
-      const payload = JSON.parse(atob(padded));
-      return payload.app_metadata?.role === "admin";
-    } catch {
-      return false;
-    }
-  }
-
   function getSession() {
     return session;
   }
 
-  function isAdmin() {
-    return Boolean(session && (
-      session.user?.app_metadata?.role === "admin" || tokenHasAdminRole(session.access_token)
-    ));
+  async function isAdmin() {
+    if (!session?.user?.id) return false;
+    const token = await getAccessToken();
+    if (!token) return false;
+    const rows = await request(`/rest/v1/admin_users?select=user_id&user_id=eq.${encodeURIComponent(session.user.id)}`, { token });
+    return Array.isArray(rows) && rows.length === 1;
   }
 
   async function refreshSession() {

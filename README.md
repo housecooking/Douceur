@@ -9,8 +9,8 @@ Le site est publié avec GitHub Pages depuis la racine du dépôt.
 ## Propositions de recettes et dashboard admin
 
 1. Crée un projet Supabase gratuit.
-2. Exécute le contenu de `supabase-schema.sql` dans le SQL Editor de Supabase.
-3. Dans Authentication > Users, crée le compte du propriétaire. Ajoute le rôle admin dans les métadonnées de l’utilisateur avec `app_metadata` contenant `{"role":"admin"}`.
+2. Dans Authentication > Users, crée le compte du propriétaire.
+3. Ouvre `supabase-schema.sql`, remplace `TON_EMAIL` par l’e-mail du compte du propriétaire, puis exécute le fichier dans le SQL Editor de Supabase. Le script crée les tables, les règles de sécurité et l’accès admin.
 4. Renseigne `url` et `anonKey` dans `supabase-config.js` avec l’URL du projet et sa clé publique anon ou publishable. N’ajoute jamais la clé service_role au site.
 5. Pousse les modifications et attends la publication GitHub Pages.
 

@@ -10,6 +10,9 @@ const state = {
   adminSubmissions: [],
   adminLoaded: false,
   adminLoading: false,
+  adminAccessLoaded: false,
+  adminAccessLoading: false,
+  adminIsAdmin: false,
   adminMessage: ""
 };
 
@@ -339,7 +342,14 @@ function renderAdmin() {
       <p id="admin-status" class="form-status">${escapeHtml(state.adminMessage)}</p>`;
     return;
   }
-  if (!supabase.isAdmin()) {
+  if (!state.adminAccessLoaded && !state.adminAccessLoading) {
+    checkAdminAccess();
+  }
+  if (!state.adminAccessLoaded) {
+    container.innerHTML = "<p>Vérification des droits...</p>";
+    return;
+  }
+  if (!state.adminIsAdmin) {
     container.innerHTML = `
       <p>Ce compte n’a pas les droits admin.</p>
       <button class="button" data-action="admin-logout">Déconnexion</button>
@@ -358,6 +368,21 @@ function renderAdmin() {
     </div>
     <p id="admin-status" class="form-status">${escapeHtml(state.adminMessage)}</p>
     <div>${renderAdminSubmissions()}</div>`;
+}
+
+async function checkAdminAccess() {
+  if (state.adminAccessLoading) return;
+  state.adminAccessLoading = true;
+  try {
+    state.adminIsAdmin = await supabase.isAdmin();
+  } catch (error) {
+    state.adminIsAdmin = false;
+    state.adminMessage = error.message || "Impossible de vérifier les droits.";
+  } finally {
+    state.adminAccessLoading = false;
+    state.adminAccessLoaded = true;
+    if (state.view === "admin") renderAdmin();
+  }
 }
 
 async function loadAdminSubmissions() {
@@ -382,6 +407,9 @@ async function adminLogin(form) {
   status.textContent = "Connexion...";
   try {
     await supabase.signIn(String(data.get("email") || "").trim(), String(data.get("password") || ""));
+    state.adminAccessLoaded = false;
+    state.adminAccessLoading = false;
+    state.adminIsAdmin = false;
     state.adminLoaded = false;
     state.adminSubmissions = [];
     state.adminMessage = "";
@@ -395,6 +423,9 @@ async function adminLogin(form) {
 
 async function adminLogout() {
   await supabase.signOut();
+  state.adminAccessLoaded = false;
+  state.adminAccessLoading = false;
+  state.adminIsAdmin = false;
   state.adminLoaded = false;
   state.adminSubmissions = [];
   state.adminMessage = "";
