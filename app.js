@@ -323,13 +323,12 @@ function renderAdminSubmissions() {
 function renderAdmin() {
   if (state.view !== "admin") return;
   const container = $("#admin-content");
-  if (!supabase?.isConfigured()) {
-    container.innerHTML = "<p>La configuration Supabase n’est pas terminée.</p>";
-    return;
-  }
-  const session = supabase.getSession();
+  const session = supabase?.getSession();
+  $("#admin-title").textContent = session ? "Dashboard admin" : "Connexion";
   if (!session) {
+    const configurationWarning = supabase?.isConfigured() ? "" : "<p>La configuration Supabase n’est pas terminée.</p>";
     container.innerHTML = `
+      ${configurationWarning}
       <form id="admin-login-form" class="recipe-form admin-login">
         <label>E-mail
           <input name="email" type="email" required autocomplete="username" />
@@ -340,6 +339,10 @@ function renderAdmin() {
         <button class="button" type="submit">Se connecter</button>
       </form>
       <p id="admin-status" class="form-status">${escapeHtml(state.adminMessage)}</p>`;
+    return;
+  }
+  if (!supabase?.isConfigured()) {
+    container.innerHTML = "<p>La configuration Supabase n’est pas terminée.</p>";
     return;
   }
   if (!state.adminAccessLoaded && !state.adminAccessLoading) {

@@ -15,3 +15,5 @@ Le site est publié avec GitHub Pages depuis la racine du dépôt.
 5. Pousse les modifications et attends la publication GitHub Pages.
 
 Les visiteurs peuvent envoyer une recette avec le statut `pending`. Seuls les comptes admin peuvent lire les propositions et changer leur statut. Les recettes `approved` apparaissent automatiquement sur le site ; les recettes `rejected` restent privées.
+
+Le bouton **Admin** affiche d’abord la page de connexion, puis le dashboard admin après authentification.
