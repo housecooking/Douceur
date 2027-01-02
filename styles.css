@@ -265,6 +265,88 @@ body.modal-open {
   text-decoration: line-through;
 }
 
+.recipe-form {
+  display: grid;
+  gap: 1rem;
+  max-width: 46rem;
+  margin: 1.5rem 0;
+}
+
+.recipe-form label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 600;
+}
+
+.recipe-form textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+.form-status {
+  min-height: 1.5rem;
+}
+
+.admin-toolbar,
+.admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+
+.admin-login {
+  max-width: 28rem;
+}
+
+.admin-recipe {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  background: white;
+  box-shadow: 0 2px 8px #4b332a12;
+}
+
+.admin-recipe-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.admin-recipe h2 {
+  margin: 0.25rem 0;
+}
+
+.status {
+  border-radius: 999px;
+  padding: 0.25rem 0.65rem;
+  background: #f3dfcf;
+  color: #7a3e2d;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.status.approved {
+  background: #e2efda;
+  color: #3f6b35;
+}
+
+.status.rejected {
+  background: #f8d7da;
+  color: #8a2733;
+}
+
+.button-secondary {
+  background: #6b7f5a;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
 .hidden {
   display: none;
 }

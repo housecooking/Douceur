@@ -2,6 +2,16 @@
 
 Site statique gratuit de recettes sucrées avec catalogue, recherche, fiches détaillées, allergènes, favoris et liste de courses.
 
-Les recettes sont dans `recipes.js`. Seules les personnes avec les droits d’écriture sur le dépôt GitHub peuvent les modifier. Les favoris et la liste de courses sont stockés dans le navigateur de chaque visiteur.
+Les recettes de base sont dans `recipes.js`. Les propositions et leur validation utilisent Supabase. Les favoris et la liste de courses sont stockés dans le navigateur de chaque visiteur.
 
 Le site est publié avec GitHub Pages depuis la racine du dépôt.
+
+## Propositions de recettes et dashboard admin
+
+1. Crée un projet Supabase gratuit.
+2. Exécute le contenu de `supabase-schema.sql` dans le SQL Editor de Supabase.
+3. Dans Authentication > Users, crée le compte du propriétaire. Ajoute le rôle admin dans les métadonnées de l’utilisateur avec `app_metadata` contenant `{"role":"admin"}`.
+4. Renseigne `url` et `anonKey` dans `supabase-config.js` avec l’URL du projet et sa clé publique anon ou publishable. N’ajoute jamais la clé service_role au site.
+5. Pousse les modifications et attends la publication GitHub Pages.
+
+Les visiteurs peuvent envoyer une recette avec le statut `pending`. Seuls les comptes admin peuvent lire les propositions et changer leur statut. Les recettes `approved` apparaissent automatiquement sur le site ; les recettes `rejected` restent privées.
