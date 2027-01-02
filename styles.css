@@ -280,23 +280,32 @@ body.modal-open {
   }
 }
 
+.print-footer {
+  display: none;
+}
+
 @media print {
   @page {
     size: A4;
-    margin: 12mm;
+    margin: 12mm 12mm 18mm;
+  }
+
+  :root {
+    background: white !important;
   }
 
   body.printing-recipe {
     background: white !important;
   }
 
-  body.printing-recipe * {
-    visibility: hidden;
-  }
-
-  body.printing-recipe #recipe-modal,
-  body.printing-recipe #recipe-modal * {
-    visibility: visible;
+  body.printing-recipe .site-header,
+  body.printing-recipe main,
+  body.printing-recipe .modal-backdrop,
+  body.printing-recipe .dialog-close,
+  body.printing-recipe .filters,
+  body.printing-recipe #recipe-status,
+  body.printing-recipe .ingredient-add {
+    display: none !important;
   }
 
   body.printing-recipe #recipe-modal {
@@ -304,25 +313,25 @@ body.modal-open {
     display: block;
   }
 
-  body.printing-recipe .modal-backdrop,
-  body.printing-recipe .dialog-close,
-  body.printing-recipe .filters,
-  body.printing-recipe #recipe-status {
-    display: none !important;
-  }
-
   body.printing-recipe .modal-card {
     width: 100%;
     max-height: none;
     overflow: visible;
     padding: 0;
-    background: white;
+    border-radius: 0;
+    background: white !important;
     color: black;
+    box-shadow: none;
   }
 
   body.printing-recipe #recipe-content {
     font-size: 10pt;
     line-height: 1.25;
+  }
+
+  body.printing-recipe #recipe-content * {
+    background: transparent !important;
+    box-shadow: none !important;
   }
 
   body.printing-recipe h1,
@@ -335,5 +344,17 @@ body.modal-open {
   body.printing-recipe .ingredients li,
   body.printing-recipe ol li {
     break-inside: avoid;
+  }
+
+  body.printing-recipe .print-footer {
+    display: block;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: white !important;
+    color: black;
+    font-size: 8pt;
+    text-align: center;
   }
 }
