@@ -262,9 +262,10 @@ $("#shopping-form").addEventListener("submit", (event) => {
 });
 
 $("#recipe-dialog").addEventListener("click", (event) => {
-  if (event.target === $("#recipe-dialog")) {
-    $("#recipe-dialog").close();
-  }
+  const dialog = $("#recipe-dialog");
+  const rect = dialog.getBoundingClientRect();
+  const outside = event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom;
+  if (outside) dialog.close();
 });
 
 renderCategories();
