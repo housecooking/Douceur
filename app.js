@@ -261,5 +261,11 @@ $("#shopping-form").addEventListener("submit", (event) => {
   renderShopping();
 });
 
+$("#recipe-dialog").addEventListener("click", (event) => {
+  if (event.target === $("#recipe-dialog")) {
+    $("#recipe-dialog").close();
+  }
+});
+
 renderCategories();
 render();
