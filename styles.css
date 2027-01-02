@@ -281,6 +281,15 @@ body.modal-open {
 }
 
 @media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  body.printing-recipe {
+    background: white !important;
+  }
+
   body.printing-recipe * {
     visibility: hidden;
   }
@@ -291,8 +300,7 @@ body.modal-open {
   }
 
   body.printing-recipe #recipe-modal {
-    position: absolute;
-    inset: 0;
+    position: static;
     display: block;
   }
 
@@ -308,5 +316,24 @@ body.modal-open {
     max-height: none;
     overflow: visible;
     padding: 0;
+    background: white;
+    color: black;
+  }
+
+  body.printing-recipe #recipe-content {
+    font-size: 10pt;
+    line-height: 1.25;
+  }
+
+  body.printing-recipe h1,
+  body.printing-recipe h2,
+  body.printing-recipe h3,
+  body.printing-recipe .category {
+    color: black;
+  }
+
+  body.printing-recipe .ingredients li,
+  body.printing-recipe ol li {
+    break-inside: avoid;
   }
 }
