@@ -110,6 +110,7 @@ main {
   border-radius: 1rem;
   background: white;
   box-shadow: 0 2px 8px #4b332a12;
+  cursor: pointer;
 }
 
 .card-emoji {

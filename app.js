@@ -44,7 +44,7 @@ function isFavorite(id) {
 function card(recipe) {
   const favorite = isFavorite(recipe.id);
   return `
-    <article class="card">
+    <article class="card" data-action="open" data-id="${recipe.id}">
       <button class="favorite-button" data-action="favorite" data-id="${recipe.id}" aria-label="${favorite ? "Retirer des favoris" : "Ajouter aux favoris"}">${favorite ? "♥" : "♡"}</button>
       <div class="card-emoji" aria-hidden="true">${escapeHtml(recipe.emoji)}</div>
       <div class="card-body" data-action="open" data-id="${recipe.id}" role="button" tabindex="0">
