@@ -1,6 +1,4 @@
-const defaultRecipes = window.DOUCEUR_RECIPES || [];
-const userRecipes = load("douceur-recipes", []);
-const recipes = [...defaultRecipes, ...userRecipes];
+const recipes = window.DOUCEUR_RECIPES || [];
 const state = {
   view: "home",
   query: "",
@@ -33,13 +31,6 @@ function escapeHtml(value) {
     '"': "&quot;",
     "'": "&#39;"
   })[character]);
-}
-
-function lines(value) {
-  return value
-    .split("\n")
-    .map((line) => line.trim())
-    .filter(Boolean);
 }
 
 function recipeById(id) {
@@ -229,11 +220,6 @@ document.addEventListener("click", (event) => {
 
   if (action === "open") openRecipe(id);
   if (action === "close") closeRecipe();
-  if (action === "new-recipe") $("#recipe-form").classList.remove("hidden");
-  if (action === "cancel-recipe") {
-    $("#recipe-form").classList.add("hidden");
-    $("#recipe-form").reset();
-  }
   if (action === "favorite") toggleFavorite(id);
   if (action === "add-shopping") addRecipeToShopping(id);
   if (action === "print") {
@@ -288,31 +274,6 @@ $("#shopping-form").addEventListener("submit", (event) => {
 
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") closeRecipe();
-});
-
-$("#recipe-form").addEventListener("submit", (event) => {
-  event.preventDefault();
-  const recipe = {
-    id: Date.now(),
-    title: $("#recipe-title").value.trim(),
-    category: $("#recipe-category").value.trim() || "Desserts",
-    emoji: $("#recipe-emoji").value.trim() || "🍰",
-    description: $("#recipe-description").value.trim(),
-    prepTime: Number($("#recipe-prep").value),
-    difficulty: $("#recipe-difficulty").value.trim() || "Facile",
-    servings: Number($("#recipe-servings").value),
-    ingredients: lines($("#recipe-ingredients").value),
-    steps: lines($("#recipe-steps").value),
-    allergens: lines($("#recipe-allergens").value),
-    featured: false
-  };
-  userRecipes.push(recipe);
-  recipes.push(recipe);
-  save("douceur-recipes", userRecipes);
-  event.target.reset();
-  $("#recipe-form").classList.add("hidden");
-  renderCategories();
-  render();
 });
 
 window.addEventListener("afterprint", () => {

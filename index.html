@@ -39,23 +39,6 @@
 
       <section id="view-recipes" class="view hidden">
         <h1>Toutes les recettes sucrées</h1>
-        <button class="button" data-action="new-recipe">Ajouter une recette</button>
-        <form id="recipe-form" class="recipe-form hidden">
-          <input id="recipe-title" required placeholder="Titre de la recette" />
-          <input id="recipe-category" placeholder="Catégorie" value="Desserts" />
-          <input id="recipe-emoji" placeholder="Emoji" value="🍰" />
-          <input id="recipe-description" placeholder="Description" />
-          <input id="recipe-prep" type="number" min="1" value="30" placeholder="Temps en minutes" />
-          <input id="recipe-difficulty" placeholder="Difficulté" value="Facile" />
-          <input id="recipe-servings" type="number" min="1" value="4" placeholder="Portions" />
-          <textarea id="recipe-ingredients" required rows="4" placeholder="Ingrédients, un par ligne"></textarea>
-          <textarea id="recipe-steps" required rows="4" placeholder="Étapes, une par ligne"></textarea>
-          <textarea id="recipe-allergens" rows="3" placeholder="Allergènes, un par ligne, ou vide si aucun"></textarea>
-          <div class="filters">
-            <button class="button" type="submit">Enregistrer la recette</button>
-            <button class="nav-button" type="button" data-action="cancel-recipe">Annuler</button>
-          </div>
-        </form>
         <div class="filters">
           <input id="search" type="search" placeholder="Rechercher une recette ou un ingrédient" />
           <select id="category">
