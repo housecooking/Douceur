@@ -52,6 +52,9 @@ function card(recipe) {
         <h3>${escapeHtml(recipe.title)}</h3>
         <p>${recipe.prepTime} min · ${escapeHtml(recipe.difficulty)}</p>
       </div>
+      <div class="card-actions">
+        <button class="button" data-action="add-shopping" data-id="${recipe.id}">Courses</button>
+      </div>
     </article>`;
 }
 
@@ -137,7 +140,7 @@ function openRecipe(id) {
     ${recipe.allergens.length ? `<ul>${recipe.allergens.map((allergen) => `<li>${escapeHtml(allergen)}</li>`).join("")}</ul>` : "<p>Aucun allergène signalé.</p>"}
     <h3>Ingrédients</h3>
     <ul class="ingredients">
-      ${recipe.ingredients.map((ingredient, index) => `<li><input type="checkbox" data-action="check-ingredient" data-index="${index}" /><span>${escapeHtml(ingredient)}</span></li>`).join("")}
+      ${recipe.ingredients.map((ingredient, index) => `<li><input type="checkbox" data-action="check-ingredient" data-index="${index}" /><span>${escapeHtml(ingredient)}</span><button class="ingredient-add" data-action="add-ingredient" data-id="${recipe.id}" data-index="${index}" aria-label="Ajouter ${escapeHtml(ingredient)} à la liste de courses">+</button></li>`).join("")}
     </ul>
     <h3>Préparation</h3>
     <ol>${recipe.steps.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}</ol>`;
@@ -176,6 +179,25 @@ function addRecipeToShopping(id) {
   if (status) status.textContent = "Ingrédients ajoutés à la liste de courses.";
 }
 
+function addIngredientToShopping(recipeId, index) {
+  const recipe = recipeById(recipeId);
+  const ingredient = recipe?.ingredients[Number(index)];
+  if (!ingredient) return;
+  if (!state.shopping.some((item) => item.name.toLowerCase() === ingredient.toLowerCase())) {
+    state.shopping.push({
+      id: Date.now(),
+      recipeId: recipe.id,
+      name: ingredient,
+      quantity: "",
+      checked: false
+    });
+    save("douceur-shopping", state.shopping);
+    renderShopping();
+  }
+  const status = $("#recipe-status");
+  if (status) status.textContent = `${ingredient} ajouté à la liste de courses.`;
+}
+
 document.addEventListener("click", (event) => {
   const viewButton = event.target.closest("[data-view]");
   if (viewButton) {
@@ -193,6 +215,7 @@ document.addEventListener("click", (event) => {
   if (action === "close") $("#recipe-dialog").close();
   if (action === "favorite") toggleFavorite(id);
   if (action === "add-shopping") addRecipeToShopping(id);
+  if (action === "add-ingredient") addIngredientToShopping(id, actionButton.dataset.index);
   if (action === "delete-shopping") {
     state.shopping = state.shopping.filter((item) => item.id !== Number(id));
     save("douceur-shopping", state.shopping);

@@ -133,6 +133,22 @@ main {
   color: #7a6558;
 }
 
+.card-actions {
+  padding: 0 1rem 1rem;
+}
+
+.ingredient-add {
+  margin-left: auto;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.2rem 0.55rem;
+  background: #b85c38;
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
 .category {
   color: #6b7f5a;
   font-size: 0.75rem;
